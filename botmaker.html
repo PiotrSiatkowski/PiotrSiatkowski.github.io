@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<!-- Latest compiled and minified CSS -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">
+
+<!-- Optional theme -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap-theme.min.css">
+
+<!-- Latest compiled and minified JavaScript -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
+
+<!DOCTYPE html>
+<!--[if IE 8]>
+<html lang="en" class="ie8"> <![endif]-->
+<!--[if IE 9]>
+<html lang="en" class="ie9"> <![endif]-->
+<!--[if !IE]><!-->
+<html lang="en"> <!--<![endif]-->
+<head>
+  <title>BotMaker</title>
+  <!-- Meta -->
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <link rel="shortcut icon" href="makericon.ico">
+  <link href='http://fonts.googleapis.com/css?family=Lato:300,400,300italic,400italic' rel='stylesheet' type='text/css'>
+  <link href='http://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="scripts/plugins/bootstrap/css/bootstrap.min.css">
+
+  <!-- Plugins CSS -->
+  <link rel="stylesheet" href="scripts/plugins/font-awesome/css/font-awesome.css">
+  <link rel="stylesheet" href="scripts/plugins/prism/prism.css">
+
+  <!-- Theme CSS -->
+  <link id="theme-style" rel="stylesheet" href="scripts/css/styles.css">
+
+  <link rel="stylesheet" href="http://blueimp.github.io/Gallery/css/blueimp-gallery.min.css">
+  <link rel="stylesheet" href="scripts/css/bootstrap-image-gallery.min.css">
+
+  <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+  <!--[if lt IE 9]>
+  <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+  <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+  <![endif]-->
+</head>
+
+<body data-spy="scroll">
+
+<!---//Facebook button code-->
+<div id="fb-root"></div>
+<script>(function (d, s, id) {
+    var js, fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v2.0";
+    fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));</script>
+
+<!-- ******HEADER****** -->
+<header id="header" class="header">
+  <div class="container">
+    <h1 class="logo pull-left">
+      <a class="scrollto" href="#promo">
+        <span class="logo-title">BotMaker</span>
+      </a>
+    </h1><!--//logo-->
+    <nav id="main-nav" class="main-nav navbar-right" role="navigation">
+      <div class="navbar-header">
+        <button class="navbar-toggle" type="button" data-toggle="collapse" data-target="#navbar-collapse">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+        </button><!--//nav-toggle-->
+      </div><!--//navbar-header-->
+      <div class="navbar-collapse collapse" id="navbar-collapse">
+        <ul class="nav navbar-nav">
+          <li class="active nav-item sr-only"><a class="scrollto" href="#promo">Home</a></li>
+          <li class="nav-item"><a class="scrollto" href="#about">About</a></li>
+          <li class="nav-item"><a class="scrollto" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="scrollto" href="#license">License</a></li>
+          <li class="nav-item last"><a class="scrollto" href="#contact">Contact</a></li>
+        </ul><!--//nav-->
+      </div><!--//navabr-collapse-->
+    </nav><!--//main-nav-->
+  </div>
+</header><!--//header-->
+
+<!-- ******PROMO****** -->
+<section id="promo" class="promo section offset-header">
+  <div class="container text-center">
+    <h2 class="title">Bot<span class="highlight">Maker</span></h2>
+    <p class="intro">Create your own chatbot using friendly graphical interface. Train it to talk and share the solution
+      worldwide!</p>
+    <div class="btns">
+      <a class="btn btn-cta-secondary"
+         href="https://github.com/PiotrSiatkowski/BotMakerApp/archive/refs/heads/master.zip"
+         target="_blank">Download</a>
+      <!--<a class="btn btn-cta-primary"
+         href="http://themes.3rdwavemedia.com/website-templates/devaid-free-bootstrap-theme-developers/"
+         target="_blank">Donate</a>-->
+    </div>
+    <ul class="meta list-inline">
+      <li><a href="https://github.com/Siatas/BotMaker" target="_blank">View on GitHub</a></li>
+      <li><a href="https://github.com/Siatas/BotMaker/blob/master/README.md" target="_blank">Documentation</a></li>
+    </ul><!--//meta-->
+    <ul class="meta author list-inline">
+      <li>Created by: <a href="http://thetruthbeyond.com" target="_blank">Piotr Siatkowski</a></li>
+    </ul><!--//meta-->
+  </div><!--//container-->
+  <div class="social-media">
+    <div class="social-media-inner container text-center">
+      <ul class="list-inline">
+        <!--// Generate github buttons: https://github.com/mdo/github-buttons -->
+        <!--//
+        <li class="github-follow"><iframe src="http://ghbtns.com/github-btn.html?user=mdo&type=follow&count=true"
+allowtransparency="true" frameborder="0" scrolling="0" width="165" height="20"></iframe></li>
+        -->
+      </ul>
+    </div>
+  </div>
+</section><!--//promo-->
+
+
+<!-- ******ABOUT****** -->
+<section id="about" class="about section">
+  <div class="container">
+    <h2 class="title text-center">What is BotMaker?</h2>
+    <p class="intro text-center">BotMaker is a free desktop app for non-commercial use dedicated to all chatterbots
+      enthusiasts. While based on the Chatterbean AIML-Interpreter, it gives intuitive, graphical user interface to
+      create custom bot within minutes.</p>
+    <div class="row">
+      <div class="item col-md-4 col-sm-6 col-xs-12">
+        <div class="icon-holder">
+          <i class="fa fa-smile-o"></i>
+        </div>
+        <div class="content">
+          <h3 class="sub-title">Designed for everybody!</h3>
+          <p>I believe that everybody, regardless of skills and knowledge, should be able to create chatterbots in an
+            easy and pleasant way.</p>
+        </div><!--//content-->
+      </div><!--//item-->
+      <div class="item col-md-4 col-sm-6 col-xs-12">
+        <div class="icon-holder">
+          <i class="fa fa-clock-o"></i>
+        </div>
+        <div class="content">
+          <h3 class="sub-title">Time saver</h3>
+          <p>Train your character and test it at the same time!</p>
+        </div><!--//content-->
+      </div><!--//item-->
+      <div class="item col-md-4 col-sm-6 col-xs-12">
+        <div class="icon-holder">
+          <i class="fa fa-book"></i>
+        </div>
+        <div class="content">
+          <h3 class="sub-title">No knowledge required</h3>
+          <p>You have to possess almost no knowledge from IT field to start designing your new artificial friend.
+            Although BotMaker is based on AIML language, it uses it implicitly!</p>
+        </div><!--//content-->
+      </div><!--//item-->
+      <div class="clearfix visible-md"></div>
+      <div class="item col-md-4 col-sm-6 col-xs-12">
+        <div class="icon-holder">
+          <i class="fa fa-bars"></i>
+        </div>
+        <div class="content">
+          <h3 class="sub-title">Unlimited bots</h3>
+          <p>Create unlimited amount of bots and secure them with password.</p>
+        </div><!--//content-->
+      </div><!--//item-->
+      <div class="item col-md-4 col-sm-6 col-xs-12">
+        <div class="icon-holder">
+          <i class="fa fa-file-text-o"></i>
+        </div>
+        <div class="content">
+          <h3 class="sub-title">Mantain full control</h3>
+          <p>Edit your AIML files directly from your favourite text editor. Changes will be tracked by BotMaker.</p>
+        </div><!--//content-->
+      </div><!--//item-->
+      <div class="item col-md-4 col-sm-6 col-xs-12">
+        <div class="icon-holder">
+          <i class="fa fa-external-link"></i>
+        </div>
+        <div class="content">
+          <h3 class="sub-title">Publish it!</h3>
+          <p>Publish your bot to Windows stand-alone version or export it to the HTML5 web form.</p>
+        </div><!--//content-->
+      </div><!--//item-->
+    </div><!--//row-->
+  </div><!--//container-->
+</section><!--//about-->
+
+<!-- ******GALLERY****** -->
+<!-- The Bootstrap Image Gallery lightbox, should be a child element of the document body -->
+<div id="blueimp-gallery" class="blueimp-gallery">
+  <!-- The container for the modal slides -->
+  <div class="slides"></div>
+  <!-- Controls for the borderless lightbox -->
+  <h3 class="title"></h3>
+  <a class="prev">‹</a>
+  <a class="next">›</a>
+  <a class="close">×</a>
+  <a class="play-pause"></a>
+  <ol class="indicator"></ol>
+  <!-- The modal dialog, which will be used to wrap the lightbox content -->
+  <div class="modal fade">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" aria-hidden="true">&times;</button>
+          <h4 class="modal-title"></h4>
+        </div>
+        <div class="modal-body next"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default pull-left prev grey"><i
+            class="glyphicon glyphicon-chevron-left"></i>Previous
+          </button>
+          <button type="button" class="btn btn-primary next">Next<i class="glyphicon glyphicon-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="gallery" class="gallery section">
+  <div class="container">
+
+    <div class="row">
+
+      <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+        <a class="thumbnail" href="gallery/MyBots.png"
+           title="You can create bots here and modify their basic properties." data-gallery>
+          <img class="img-responsive" src="gallery/MyBots.png" alt="">
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+        <a class="thumbnail" href="gallery/TestMe.png" title="Talk with your bot at any time." data-gallery>
+          <img class="img-responsive" src="gallery/TestMe.png" alt="">
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+        <a class="thumbnail" href="gallery/Teach.png" title="Creating new rules never was so easy as it now."
+           data-gallery>
+          <img class="img-responsive" src="gallery/Teach.png" alt="">
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+        <a class="thumbnail" href="gallery/Teach2.png"
+           title="BotMaker supports many AIML elements like recursion, conditions and random expressions." data-gallery>
+          <img class="img-responsive" src="gallery/Teach2.png" alt="">
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+        <a class="thumbnail" href="gallery/Teach3.png" title="Execute add-on functions to alter bot's logic."
+           data-gallery>
+          <img class="img-responsive" src="gallery/Teach3.png" alt="">
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+        <a class="thumbnail" href="gallery/Teach4.png"
+           title="You can add various type of wildcards anywhere in the program." data-gallery>
+          <img class="img-responsive" src="gallery/Teach4.png" alt="">
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+        <a class="thumbnail" href="gallery/Publish.png"
+           title="If you want to publish your solution all you need to do is only one click." data-gallery>
+          <img class="img-responsive" src="gallery/Publish.png" alt="">
+        </a>
+      </div>
+      <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+        <a class="thumbnail" href="gallery/Publish2.png"
+           title="After exporting your chatterbot to file system you will be able to share it with your friends."
+           data-gallery>
+          <img class="img-responsive" src="gallery/Publish2.png" alt="">
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ******LICENSE****** -->
+<section id="license" class="license section">
+  <div class="container">
+    <div class="license-inner">
+      <h2 class="title text-center">License</h2>
+      <div class="info">
+        <p>BotMaker is a free software licensed under the GNU General Public License. Whole content of the license can
+          be found <a href="http://www.gnu.org/licenses/old-licenses/lgpl-2.0.html">here</a>.</p>
+        <p>If you are interested in chatterbots check out a Chatterbean library, which you can freely use in your
+          programs. Chatterbean's repositories can be found on my <a href="https://github.com/Siatas/Chatterbean"
+                                                                     target="_blank">GitHub</a> page.</p>
+      </div><!--//info-->
+      <div class="cta-container">
+        <div class="speech-bubble">
+          <p class="intro" align="center">If you are feeling generous and want to show your support to Piotr Siatkowski
+            and BotMaker project, you can buy him a beer or coffee via the PayPal donate button below.</p>
+          <div class="icon-holder  text-center"><i class="fa fa-smile-o"></i></div>
+        </div><!--//speech-bubble-->
+        <div class="btn-container  text-center">
+          <!--//You need to generate your own PayPal button - https://www.paypal.com/us/cgi-bin/?cmd=_donate-intro-outside -->
+          <!--PayPal generated code starts-->
+          <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+            <input type="hidden" name="cmd" value="_s-xclick">
+            <input type="hidden" name="hosted_button_id" value="WW8RRS75Z22SC">
+            <input type="image" src="https://www.paypalobjects.com/en_GB/i/btn/btn_donate_LG.gif" border="0"
+                   name="submit" alt="PayPal – The safer, easier way to pay online.">
+            <img alt="" border="0" src="https://www.paypalobjects.com/pl_PL/i/scr/pixel.gif" width="1" height="1">
+          </form>
+          <!--//PayPal generated code ends-->
+        </div><!--//btn-container-->
+      </div><!--//cta-container-->
+    </div><!--//license-inner-->
+  </div><!--//container-->
+</section><!--//how-->
+
+<!-- ******CONTACT****** -->
+<section id="contact" class="contact section has-pattern">
+  <div class="container">
+    <div class="contact-inner">
+      <h2 class="title  text-center">Contact</h2>
+      <p class="intro  text-center">I hope you find BotMaker useful.<br/>Feel free to get in touch if you have any
+        questions or suggestions.</p>
+      <div class="author-message">
+        <div class="profile">
+          <img class="img-responsive" src="profile.png" alt=""/>
+        </div><!--//profile-->
+        <div class="speech-bubble">
+          <h3 class="sub-title">Hi all chatterbots enthusiasts!</h3>
+          <p>If you are interested in my project and would like to contribute or expand its app feel free to do so.</a>
+          <div class="source">
+            <span class="name"><a href="https://twitter.com/3rdwave_themes" target="_blank">Piotr Siatkowski</a></span>
+            <br/>
+            <span class="title">BotMaker's creator</span>
+          </div><!--//source-->
+        </div><!--//speech-bubble-->
+      </div><!--//author-message-->
+      <div class="clearfix"></div>
+      <div class="info text-center">
+        <h4 class="sub-title">Get Connected</h4>
+        <ul class="social-icons list-inline">
+          <li><a href="https://www.facebook.com/psiatkowski" target="_blank"><i class="fa fa-facebook"></i></a></li>
+          <li class="last"><a href="mailto: siatkowski.p@gmail.com"><i class="fa fa-envelope"></i></a></li>
+        </ul>
+      </div><!--//info-->
+    </div><!--//contact-inner-->
+  </div><!--//container-->
+</section><!--//contact-->
+
+<!-- ******FOOTER****** -->
+<footer class="footer">
+  <div class="container text-center">
+    <small class="copyright">BotMaker by <a href="http://thetruthbeyond.com" target="_blank">Piotr Siatkowski</a>.
+      Website designed with <i class="fa fa-heart"></i> by <a href="http://themes.3rdwavemedia.com" target="_blank">Xiaoying
+        Riley</a> for developers.
+    </small>
+  </div><!--//container-->
+</footer><!--//footer-->
+
+<!-- Javascript -->
+<script type="text/javascript" src="scripts/plugins/jquery-1.11.1.min.js"></script>
+<script type="text/javascript" src="scripts/plugins/jquery-migrate-1.2.1.min.js"></script>
+<script type="text/javascript" src="scripts/plugins/jquery.easing.1.3.js"></script>
+<script type="text/javascript" src="scripts/plugins/bootstrap/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="scripts/plugins/jquery-scrollTo/jquery.scrollTo.min.js"></script>
+<script type="text/javascript" src="scripts/plugins/prism/prism.js"></script>
+<script type="text/javascript" src="scripts/js/main.js"></script>
+
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="http://blueimp.github.io/Gallery/js/jquery.blueimp-gallery.min.js"></script>
+<script src="scripts/js/bootstrap-image-gallery.min.js"></script>
+</body>
+</html>
+
