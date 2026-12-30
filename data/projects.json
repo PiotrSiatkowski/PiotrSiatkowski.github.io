@@ -1,0 +1,126 @@
+[
+  {
+    "title": "Heroes Suggestions",
+    "summary": "Unique Heroes of Newerth hero concepts, born from imagination and crafted for the community, with their abilities and stats.",
+    "tags": [
+      "Next.js",
+      "Supabase",
+      "Hobby"
+    ],
+    "image": "assets/images/projects/project-heroes.jpg",
+    "alt": "Gabrielle, a winged knight holding a glowing sword, one of the suggested heroes",
+    "links": [
+      {
+        "label": "Visit the site",
+        "url": "https://heroes-suggestions.netlify.app/"
+      }
+    ],
+    "kind": "hobby"
+  },
+  {
+    "title": "render-slot",
+    "summary": "Define slots in React components, with default parts, render props and consistent wrapping.",
+    "tags": [
+      "TypeScript",
+      "React"
+    ],
+    "links": [
+      {
+        "label": "npm",
+        "url": "https://www.npmjs.com/package/render-slot"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/PiotrSiatkowski/render-slot"
+      }
+    ],
+    "kind": "github"
+  },
+  {
+    "title": "zustand-lite",
+    "summary": "A thin wrapper around Zustand that generates getters, setters and hooks for you.",
+    "tags": [
+      "TypeScript",
+      "React",
+      "Zustand"
+    ],
+    "links": [
+      {
+        "label": "npm",
+        "url": "https://www.npmjs.com/package/zustand-lite"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/PiotrSiatkowski/zustand-lite"
+      }
+    ],
+    "kind": "github"
+  },
+  {
+    "title": "route-sprout",
+    "summary": "A tiny DSL that grows type-safe, composable URL builders from a declarative route tree.",
+    "tags": [
+      "TypeScript",
+      "DSL"
+    ],
+    "links": [
+      {
+        "label": "npm",
+        "url": "https://www.npmjs.com/package/route-sprout"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/PiotrSiatkowski/route-sprout"
+      }
+    ],
+    "kind": "github"
+  },
+  {
+    "title": "BotMaker",
+    "summary": "Free desktop software for creating your own chatbot, teaching it phrases and rules, and publishing it.",
+    "tags": [
+      "Java",
+      "AIML"
+    ],
+    "image": "assets/images/projects/project-featured.png",
+    "alt": "BotMaker project artwork",
+    "links": [
+      {
+        "label": "About BotMaker",
+        "url": "botmaker.html"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/PiotrSiatkowski/BotMaker"
+      }
+    ],
+    "kind": "hobby"
+  },
+  {
+    "title": "1Heart",
+    "summary": "An old school point-and-click adventure with puzzles to solve and places to visit, released on Google Play and Steam.",
+    "tags": [
+      "Indie game",
+      "Point-and-click"
+    ],
+    "image": "assets/images/projects/project-1.png",
+    "alt": "1Heart artwork: a red mechanism surrounded by jointed metal arms",
+    "links": [],
+    "kind": "hobby"
+  },
+  {
+    "title": "Chatterbean",
+    "summary": "An AIML engine designed for chatbot programming.",
+    "tags": [
+      "Java",
+      "AIML"
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/PiotrSiatkowski/Chatterbean"
+      }
+    ],
+    "kind": "side"
+  }
+]

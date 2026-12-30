@@ -1,0 +1,17 @@
+{
+  "now": {
+    "label": "New hobby project",
+    "text": "Heroes Suggestions",
+    "url": "https://heroes-suggestions.netlify.app/"
+  },
+  "languages": [
+    { "name": "Polish", "level": "Native speaker" },
+    { "name": "English", "level": "Advanced" }
+  ],
+  "tools": [
+    { "group": "Web", "items": ["JavaScript", "TypeScript", "ReactJS", "AngularJS", "Angular", "Vue", "HTML5", "CSS3", "Sass", "Less"] },
+    { "group": "Back end and data", "items": ["Java", "Spring", "Hibernate", "MyBatis", "Node.js", "Express", "Loopback", "SQL", "Oracle", "MongoDB"] },
+    { "group": "Games", "items": ["XNA", "Libgdx", "Unity", "OpenGL"] },
+    { "group": "Also", "items": ["C", "C++", "C#", "Python", "Scala", "Ruby", "Haskell", "Git", "Jenkins", "Webpack", "Gulp", "Maven", "Gradle", "Linux", "Bash"] }
+  ]
+}
