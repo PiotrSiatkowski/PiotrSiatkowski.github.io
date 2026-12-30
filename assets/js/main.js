@@ -22,38 +22,62 @@ jQuery(document).ready(function($) {
     /* Bootstrap Tooltip for Skillset */
     $('.level-label').tooltip();
     
-    /* jQuery RSS - https://github.com/sdepold/jquery-rss */
-    $("#rss-feeds").rss(
-    
-        //Change this to your own rss feeds
-        "http://feeds.feedburner.com/TechCrunch/startups",
-        
-        {
-        // how many entries do you want?
-        // default: 4
-        // valid values: any integer
-        limit: 3,
-        
-        // the effect, which is used to let the entries appear
-        // default: 'show'
-        // valid values: 'show', 'slide', 'slideFast', 'slideSynced', 'slideFastSynced'
-        effect: 'slideFastSynced',
-        
-        // outer template for the html transformation
-        // default: "<ul>{entries}</ul>"
-        // valid values: any string
-        layoutTemplate: "<div class='item'>{entries}</div>",
-        
-        // inner template for each entry
-        // default: '<li><a href="{url}">[{author}@{date}] {title}</a><br/>{shortBodyPlain}</li>'
-        // valid values: any string
-        entryTemplate: '<h3 class="title"><a href="{url}" target="_blank">{title}</a></h3><div><p>{shortBodyPlain}</p><a class="more-link" href="{url}" target="_blank"><i class="fa fa-external-link"></i>Read more</a></div>'
-        
+    /* GitHub activity: latest public events of my account */
+    var $feed = $('#ghfeed');
+
+    function describe(event) {
+        var payload = event.payload;
+        var repo = 'https://github.com/' + event.repo.name;
+
+        switch (event.type) {
+            case 'PushEvent':
+                return { text: 'Pushed to ' + payload.ref.replace('refs/heads/', '') + ' in', url: repo };
+            case 'PullRequestEvent':
+                return { text: capitalize(payload.action) + ' pull request #' + payload.number + ' in', url: repo + '/pull/' + payload.number };
+            case 'ReleaseEvent':
+                return { text: 'Released ' + payload.release.tag_name + ' in', url: payload.release.html_url };
+            case 'CreateEvent':
+                return { text: 'Created ' + payload.ref_type + ' in', url: repo };
+            case 'IssuesEvent':
+                return { text: capitalize(payload.action) + ' issue #' + payload.issue.number + ' in', url: payload.issue.html_url };
+            default:
+                return null;
         }
-    );
-    
-    /* Github Activity Feed - https://github.com/caseyscarborough/github-activity */
-    GitHubActivity.feed({ username: "caseyscarborough", selector: "#ghfeed" });
+    }
+
+    function capitalize(word) {
+        return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+
+    function showMessage(text) {
+        $feed.empty().append($('<p>').text(text));
+    }
+
+    $.getJSON('https://api.github.com/users/PiotrSiatkowski/events/public')
+        .done(function(events) {
+            var $list = $('<ul class="list-unstyled">');
+
+            $.each(events, function(i, event) {
+                var item = describe(event);
+                if (!item) { return; }
+
+                $('<li>')
+                    .append($('<a target="_blank">').attr('href', item.url).text(item.text + ' ' + event.repo.name))
+                    .append($('<span class="date">').text(new Date(event.created_at).toLocaleDateString('en-GB')))
+                    .appendTo($list);
+
+                return $list.children().length < 8;
+            });
+
+            if ($list.children().length) {
+                $feed.empty().append($list);
+            } else {
+                showMessage('No recent public activity.');
+            }
+        })
+        .fail(function() {
+            showMessage('GitHub activity is not available right now.');
+        });
 
 
 });

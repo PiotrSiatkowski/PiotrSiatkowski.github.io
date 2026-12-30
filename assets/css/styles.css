@@ -348,16 +348,13 @@ iframe {
   padding-top: 10px;
 }
 /* Git section */
-.ghfeed {
-  height: 600px;
+.ghfeed li {
+  margin-bottom: 10px;
 }
-.ghfeed,
-.ghfeed *,
-.ghfeed *:before,
-.ghfeed *:after {
-  -webkit-box-sizing: content-box;
-  -moz-box-sizing: content-box;
-  box-sizing: content-box;
+.ghfeed .date {
+  display: block;
+  font-size: 12px;
+  color: #97a0af;
 }
 /* Info Section */
 .info .fa {
