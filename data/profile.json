@@ -1,9 +1,5 @@
 {
-  "now": {
-    "label": "New hobby project",
-    "text": "Heroes Suggestions",
-    "url": "https://heroes-suggestions.netlify.app/"
-  },
+  "greeting": { "title": "Hi there!", "text": "Glad you stopped by." },
   "languages": [
     { "name": "Polish", "level": "Native speaker" },
     { "name": "English", "level": "Advanced" }

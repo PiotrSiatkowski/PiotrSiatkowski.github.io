@@ -18,7 +18,7 @@
   async function load(name, render, target) {
     if (!$(target)) return;
     try {
-      const response = await fetch(`data/${name}.json`);
+      const response = await fetch(`data/${name}.json`, { cache: 'no-cache' });
       if (!response.ok) throw new Error(response.status);
       render(await response.json());
     } catch (error) {
@@ -46,9 +46,9 @@
   }, '[data-list]');
 
   load('profile', (p) => {
-    const now = $('#now');
-    now.append(el('strong', {}, p.now.label), ' ', link(p.now.url, p.now.text));
-    now.hidden = false;
+    const hello = $('#greeting');
+    hello.append(el('strong', {}, p.greeting.title), ' ', p.greeting.text);
+    hello.hidden = false;
     $('#languages').replaceChildren(...p.languages.map((l) => el('li', {}, el('strong', {}, l.name), ` ${l.level}`)));
     $('#tools').replaceChildren(...p.tools.flatMap((g) => [el('dt', {}, g.group), el('dd', {}, g.items.join(', '))]));
   }, '#languages');
@@ -84,38 +84,53 @@
       m.note && el('p', {}, m.note))));
   }, '#music');
 
-  /* GitHub: recent public events, with repeats merged. */
+  /* GitHub: the newest releases and deploys across all public repositories. No pull requests or pushes. */
+  const USER = 'PiotrSiatkowski';
+  const CACHE = 'github-feed';
+
+  async function api(path) {
+    const response = await fetch(`https://api.github.com/${path}`);
+    if (!response.ok) throw new Error(response.status);
+    return response.json();
+  }
+
+  async function shipped() {
+    const repos = (await api(`users/${USER}/repos?per_page=100&type=owner&sort=pushed`)).filter((r) => !r.fork);
+    const found = await Promise.all(repos.map(async (repo) => {
+      const releases = await api(`repos/${repo.full_name}/releases?per_page=2`);
+      /* Only repositories with Pages have deploys here; skipping the rest saves rate limit. */
+      const deploys = repo.has_pages ? await api(`repos/${repo.full_name}/deployments?per_page=1`) : [];
+      const site = repo.name.toLowerCase() === `${USER}.github.io`.toLowerCase();
+      return [
+        ...releases.map((r) => ({ text: `Released ${repo.name} ${r.tag_name.replace(`${repo.name}@`, '')}`, url: r.html_url, date: r.published_at })),
+        ...deploys.map((d) => ({ text: `Deployed ${site ? 'this site' : repo.name}`, url: `${repo.html_url}/deployments`, date: d.created_at })),
+      ];
+    }));
+    return found.flat().sort((x, y) => y.date.localeCompare(x.date)).slice(0, 6);
+  }
+
   async function feed() {
     const list = $('#feed');
     if (!list) return;
     const say = (text) => list.replaceChildren(el('li', {}, text));
-    const verbs = {
-      PushEvent: () => 'Pushed code to',
-      PullRequestEvent: (p) => `${p.action === 'opened' ? 'Opened' : p.action === 'merged' ? 'Merged' : 'Updated'} a pull request in`,
-      ReleaseEvent: (p) => `Released ${p.release.tag_name} in`,
-      CreateEvent: (p) => `Created a ${p.ref_type} in`,
-      IssuesEvent: (p) => `${p.action === 'opened' ? 'Opened' : 'Updated'} an issue in`,
-    };
-    try {
-      const response = await fetch('https://api.github.com/users/PiotrSiatkowski/events/public?per_page=30');
-      if (!response.ok) throw new Error(response.status);
-      const rows = new Map();
-      for (const event of await response.json()) {
-        const verb = verbs[event.type];
-        if (!verb) continue;
-        const name = event.repo.name;
-        const text = `${verb(event.payload)} ${name.split('/')[1]}`;
-        if (!rows.has(text)) rows.set(text, { text, url: `https://github.com/${name}`, date: event.created_at });
-        if (rows.size === 6) break;
+    /* Each visit costs several API calls out of 60 an hour, so the result is kept for an hour. */
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CACHE)); } catch { /* storage blocked */ }
+    let rows = cached && Date.now() - cached.at < 3600000 ? cached.rows : null;
+    if (!rows) {
+      try {
+        rows = await shipped();
+        try { localStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), rows })); } catch { /* storage blocked */ }
+      } catch (error) {
+        console.warn('GitHub feed', error);
+        rows = cached && cached.rows;
+        if (!rows) return say('GitHub is not answering right now. Open the profile to see recent work.');
       }
-      if (!rows.size) return say('No public activity in the last weeks. The profile has the full history.');
-      list.replaceChildren(...[...rows.values()].map((r) => el('li', {},
-        link(r.url, r.text),
-        el('time', { datetime: r.date }, new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })))));
-    } catch (error) {
-      console.warn('GitHub feed', error);
-      say('GitHub is not answering right now. Open the profile to see recent work.');
     }
+    if (!rows.length) return say('No releases or deploys yet. The profile has the full history.');
+    list.replaceChildren(...rows.map((r) => el('li', {},
+      link(r.url, r.text),
+      el('time', { datetime: r.date }, new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })))));
   }
   feed();
 
@@ -149,7 +164,7 @@
     const max = root.scrollHeight - innerHeight;
     const progress = max > 0 ? Math.min(1, scrollY / max) : 0;
     root.style.setProperty('--progress', progress.toFixed(4));
-    place(Math.min(1, scrollY / (innerHeight * 0.5)));
+    place(Math.min(1, scrollY / Math.max(1, innerHeight * 0.5)));
     steps += 1;
     root.classList.toggle('stride', steps % 8 < 4);
   }

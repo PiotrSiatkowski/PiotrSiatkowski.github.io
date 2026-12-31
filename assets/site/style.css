@@ -72,7 +72,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Status title and link top left, portrait top right, the note underneath. */
 .character { grid-column: 4; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 1rem; border: 0; box-shadow: none; border-radius: 12px; }
 .character img { grid-area: 1 / 2; width: 96px; height: 96px; object-fit: cover; border-radius: 12px; }
-.character .status { grid-area: 1 / 1; margin: 0; }
+.character .status { grid-area: 1 / 1; align-self: center; margin: 0; }
 .character p:last-child { grid-column: 1 / -1; }
 .character p:last-child { margin: 0; color: var(--dust); }
 .status strong { display: block; font-family: var(--display); font-size: 1.25rem; color: var(--torch); }
@@ -145,6 +145,7 @@ time, .when { color: var(--dust); font-variant-numeric: tabular-nums; }
 .company { margin-bottom: .4rem; color: var(--dust); }
 .plain { margin-bottom: 2rem; }
 .plain li { margin-bottom: .8rem; }
+#languages li { margin-bottom: .1rem; }
 .tools { margin: 0; }
 .tools dt { font-size: 1.25rem; color: var(--torch); }
 .tools dd { margin: 0 0 1rem; }
@@ -158,6 +159,16 @@ time, .when { color: var(--dust); font-variant-numeric: tabular-nums; }
 .foot::before { content: ""; position: absolute; inset: 0 0 auto; height: 24px; background: url("ledge.svg") repeat-x 0 0 / 48px 24px; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 
+/* Wide screens: the card centres on the intro and buttons alone, not on the name or the small links. */
+@media (min-width: 861px) {
+  .hero-text { display: contents; }
+  .hero-text > * { grid-column: 2; }
+  .hero-text > h1 { grid-row: 1; }
+  .pitch { grid-row: 2; align-self: center; }
+  .pitch > :last-child { margin-bottom: 0; }
+  .hero-text > .social { grid-row: 3; margin-top: 1rem; }
+  .character { grid-row: 2; align-self: center; }
+}
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
   .hero-text, .character { grid-column: 1; margin-inline: 1.25rem; }

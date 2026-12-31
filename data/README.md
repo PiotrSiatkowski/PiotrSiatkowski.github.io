@@ -4,7 +4,7 @@ Each section of the home page reads one file in this folder. Add an entry, save,
 
 | File | Section |
 | --- | --- |
-| `profile.json` | "Currently" box, languages, tools |
+| `profile.json` | Greeting in the bio card, languages, tools |
 | `projects.json` | Creations. `kind` is `hobby`, `github` or `side`; file order is page order |
 | `lab.json` | Essays, newest date shown first |
 | `jobs.json` | Experience |
@@ -28,3 +28,7 @@ An essay entry:
 ```
 
 To preview, serve the folder (`python -m http.server`). Opening `index.html` as a file cannot load the data.
+
+## Caching
+
+When `assets/site/app.js` or `style.css` changes, raise the `?v=` number in `index.html` and `botmaker.html`, so no browser pairs a new page with an old script.
