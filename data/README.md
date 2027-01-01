@@ -32,3 +32,9 @@ To preview, serve the folder (`python -m http.server`). Opening `index.html` as 
 ## Caching
 
 When `assets/site/app.js` or `style.css` changes, raise the `?v=` number in `index.html` and `botmaker.html`, so no browser pairs a new page with an old script.
+
+In `jobs.json`, a job may hold a `clients` list of jobs done through it; they show nested under it.
+
+## Pages
+
+Header height, the wall under it and the space above the first block are set once, under "Page shell" in `assets/site/style.css`.

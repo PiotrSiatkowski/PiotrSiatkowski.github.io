@@ -105,7 +105,7 @@
     ],
     "image": "assets/images/projects/project-1.png",
     "alt": "1Heart artwork: a red mechanism surrounded by jointed metal arms",
-    "links": [],
+    "links": [{ "label": "Visit the site", "url": "https://piotrsiatkowski.github.io/1heart/" }, { "label": "Steam", "url": "https://store.steampowered.com/app/270190/" }],
     "kind": "hobby"
   },
   {

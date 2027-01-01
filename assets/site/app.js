@@ -53,14 +53,19 @@
     $('#tools').replaceChildren(...p.tools.flatMap((g) => [el('dt', {}, g.group), el('dd', {}, g.items.join(', '))]));
   }, '#languages');
 
-  load('jobs', (jobs) => {
-    $('#jobs').replaceChildren(...jobs.map((j) => el('li', {},
+  function job(j) {
+    return el('li', {},
       el('p', { class: 'when' }, j.dates),
       el('img', { src: `assets/images/companies/${j.logo}`, alt: '' }),
       el('div', {},
         el('h3', {}, j.role),
         el('p', { class: 'company' }, j.url ? link(j.url, j.company) : j.company),
-        ...(j.impact ? [el('p', {}, j.impact)] : [])))));
+        j.impact && el('p', {}, j.impact),
+        j.clients && el('ul', { class: 'clients', 'aria-label': `Client projects at ${j.company}` }, ...j.clients.map(job))));
+  }
+
+  load('jobs', (jobs) => {
+    $('#jobs').replaceChildren(...jobs.map(job));
   }, '#jobs');
 
   load('education', (items) => {
@@ -133,6 +138,18 @@
       el('time', { datetime: r.date }, new Date(r.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })))));
   }
   feed();
+
+  /* Phones start with a short version of the long sections. */
+  for (const button of document.querySelectorAll('[data-more]')) {
+    const section = document.getElementById(button.dataset.more);
+    const closed = button.textContent;
+    button.addEventListener('click', () => {
+      const open = section.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open ? 'Show fewer' : closed;
+      if (!open) button.scrollIntoView({ block: 'center' });
+    });
+  }
 
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
